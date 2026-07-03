@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 
 import authRoutes from "./routes/auth.routes";
 import taskRoutes from './routes/task.routes';
+import dashboardRoutes from "./routes/dashboard.routes";
 
 import { notFound, errorHandler } from "./middleware/error.middleware";
 
@@ -32,6 +33,8 @@ app.get("/health", (_, res) => {
 app.use("/api/auth", authRoutes);
 
 app.use("/api/tasks", taskRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
 
 // Error Handlers (Always LAST)
 app.use(notFound);
